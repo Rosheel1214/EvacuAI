@@ -1,0 +1,24 @@
+{
+  "name": "evacuai-frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.3",
+    "pixi.js": "^8.24.0"
+  }
+}

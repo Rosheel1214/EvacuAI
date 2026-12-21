@@ -1,0 +1,37 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; font-family:"Segoe UI",Arial,sans-serif; color:#ecf5ff; background:#0a1322 }
+body { margin:0; background:radial-gradient(ellipse at 70% 50%,#183248,transparent 66%) }
+main { width:min(1240px,94%); margin:auto }
+header, .brand, .key, .key span, #status { display:flex; align-items:center; gap:10px }
+header { justify-content:space-between; padding:25px 0; border-bottom:1px solid #293b4c }
+.brand { font-size:23px; font-weight:700; letter-spacing:-1px }
+.brand span { border-radius:9px; background:#74efd2; color:#0c2330; padding:1px 8px 5px }
+#status { font-size:14px; color:#cfdaee }
+#status::before,.key span::before { content:""; display:block; width:9px; height:9px; border-radius:50%; background:#ffaf61 }
+#status.on::before { background:#6cf5bf }
+section { display:grid; grid-template-columns: minmax(250px,28%) 1fr; align-items:center; gap:3%; padding:4% 0 }
+.intro { padding:10px 0 }
+.eyebrow { font-weight:700; color:#72e8cf; font-size:12px; letter-spacing:1.8px }
+h1 { font-size:clamp(32px,3.2vw,46px); letter-spacing:-1.5px; margin:12px 0 }
+p { font-size:16px; line-height:1.55; color:#b7cada; margin:0 0 24px }
+label, small { display:block; font-size:14px; color:#c0d4e5; margin:0 0 7px }
+select,button { font:inherit; border-radius:9px; width:100%; padding:12px; cursor:pointer }
+select { border:1px solid #446079; background:#15283c }
+button { margin:12px 0 22px; background:#76efcf; color:#0a2531; font-weight:700; border:0 }
+button:hover { background:#9cfbe1 } button:disabled,select:disabled { opacity:.65; cursor:default }
+.metrics { display:grid; grid-template-columns:1.2fr 1fr; border-top:1px solid #354859; padding-top:16px }
+strong { font-size:26px; font-variant-numeric:tabular-nums }
+#note,footer,.key { font-size:13px; color:#abc2d5 }
+#note { min-height:42px; margin:11px 0 0 }
+.map { min-width:0; background-image:radial-gradient(#43617766 1px,transparent 1px); background-size:22px 22px }
+canvas { width:100%; height:auto; display:block }
+.key { justify-content:center; gap:26px; padding:10px }
+.key span + span::before { background:#6cf5bf; border-radius:2px }
+footer { padding:18px 0; border-top:1px solid #293b4c }
+@media(max-width:760px) {
+  section { display:flex; flex-direction:column; padding:10px 0 }
+  main { width:91% } header { padding:15px 0 }
+  .map { order:-1; width:min(100%,480px) } .intro { width:100% }
+  p { font-size:14px; margin-bottom:14px } h1 { font-size:30px; margin:7px 0 }
+  button { margin-bottom:15px } #status { font-size:12px }
+}

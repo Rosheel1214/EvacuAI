@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EvacuAI · Campus preview</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span aria-hidden="true">↗&#xfe0e;</span> EvacuAI</div>
+      <div id="status" role="status">Connecting…</div>
+    </header>
+    <section>
+      <div class="intro">
+        <div class="eyebrow">01 &nbsp; / &nbsp; GRAPHICS TEST</div>
+        <h1 id="campus">Campus preview</h1>
+        <p>Watch simulated students follow four fixed paths to two exits. This tests the display before we add AI routing.</p>
+        <label for="count">Students</label>
+        <select id="count" disabled>
+          <option>50</option><option selected>100</option><option>200</option>
+        </select>
+        <button id="run" disabled>Start test</button>
+        <div class="metrics">
+          <div><small>At exits</small><strong id="arrived">—</strong></div>
+          <div><small>Frames / sec</small><strong id="fps">—</strong></div>
+        </div>
+        <p id="note" aria-live="polite">Waiting for the local Python server.</p>
+      </div>
+      <div class="map">
+        <div id="stage" role="img" aria-label="Isometric campus with four buildings, walking paths and two exit gates"></div>
+        <div class="key"><span>Students</span><span>Exit gate</span></div>
+      </div>
+    </section>
+    <footer>EvacuAI &nbsp; / &nbsp; Academic simulation only</footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
