@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EvacuAI · UMT-inspired campus</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#82e7cc" />
+          <path
+            d="M9 25L16 17L20 20L28 10M21 10H28V17"
+            stroke="#0d3034"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+          <circle cx="9" cy="25" r="3" fill="#0d3034" />
+        </svg>
+        EvacuAI
+      </div>
+      <span class="divider"></span>
+      <h1>UMT-inspired campus</h1>
+      <div class="tools">
+        <button id="solar" aria-pressed="false" disabled>Solar walk</button>
+        <button id="names" aria-pressed="true">Labels</button>
+        <button id="paths" aria-pressed="false">Walkways</button>
+      </div>
+    </header>
+    <main>
+      <section
+        id="space"
+        aria-label="Interactive map. Use the controls below to choose a building and destination."
+      >
+        <div id="labels"></div>
+        <div class="caption">
+          <span><span id="view">MAP 02</span> &nbsp; / &nbsp; LAHORE</span>
+          <p>Classroom simulation<br />Illustrative layout only</p>
+        </div>
+        <button id="roof" hidden>Hide roof</button>
+        <div class="zoom">
+          <button id="plus" aria-label="Zoom in">+</button>
+          <button id="minus" aria-label="Zoom out">−</button>
+          <button id="fit">Fit</button>
+        </div>
+        <div class="guide">Drag to pan &nbsp; · &nbsp; Scroll to zoom</div>
+        <p id="loading" role="status">Drawing campus…</p>
+      </section>
+      <section class="panel" aria-label="Single route test">
+        <div class="field">
+          <label for="start">Start building</label>
+          <select id="start" disabled></select>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="field">
+          <label for="end">Destination</label>
+          <select id="end" disabled></select>
+        </div>
+        <button id="route" disabled>Show path</button>
+        <div id="result" aria-live="polite">Try a walk to the edge of the field.</div>
+      </section>
+    </main>
+    <script src="/pixi.min.js"></script>
+    <script type="module" src="map.js"></script>
+  </body>
+</html>
