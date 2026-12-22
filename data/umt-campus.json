@@ -1,0 +1,42 @@
+{
+  "name": "UMT Greens",
+  "width": 1120, "height": 800,
+  "description": "Illustrative model for a classroom simulation. Distances use fictional map units.",
+  "solarWalk": {"left":310, "right":790, "centerY":235, "depth":52, "height":36, "opening":550},
+  "landmarks": [
+    {"id":"field", "name":"Field edge", "point":[550,292], "join":[550,235]}
+  ],
+  "buildings": [
+    {"id":"admin", "name":"Admin Block", "x":75, "y":81, "w":164, "d":110, "levels":3, "style":"brick", "door":[157,191], "join":[157,235]},
+    {"id":"sen", "name":"SEN Building", "x":341, "y":76, "w":182, "d":117, "levels":4, "style":"arches", "door":[432,193], "join":[432,235]},
+    {"id":"admit", "name":"Admissions", "x":588, "y":90, "w":146, "d":103, "levels":2, "style":"classic", "door":[661,193], "join":[661,235]},
+    {"id":"hsm", "name":"Management", "x":872, "y":77, "w":172, "d":116, "levels":3, "style":"brick", "door":[958,193], "join":[958,235]},
+    {"id":"mosque", "name":"Grand Mosque", "x":74, "y":300, "w":170, "d":108, "levels":1, "style":"mosque", "door":[159,408], "join":[159,474]},
+    {"id":"sst", "name":"SST Building", "x":71, "y":514, "w":172, "d":81, "levels":3, "style":"classic", "door":[157,595], "join":[157,628]},
+    {"id":"library", "name":"Library", "x":78, "y":659, "w":158, "d":70, "levels":2, "style":"arches", "door":[157,729], "join":[157,754]},
+    {"id":"main", "name":"Main Block", "x":922, "y":272, "w":116, "d":324, "levels":4, "style":"main", "door":[922,434], "join":[820,434]},
+    {"id":"sdt", "name":"SDT Building", "x":462, "y":660, "w":168, "d":66, "levels":2, "style":"brick", "door":[546,726], "join":[546,754]},
+    {"id":"south", "name":"South Block", "x":864, "y":661, "w":172, "d":68, "levels":2, "style":"classic", "door":[950,729], "join":[950,754]}
+  ],
+  "lanes": [
+    [[40,45],[282,45],[820,45],[1080,45]],
+    [[40,235],[157,235],[282,235],[432,235],[550,235],[661,235],[820,235],[958,235],[1080,235]],
+    [[40,474],[159,474],[282,474]],
+    [[40,628],[157,628],[282,628],[371,628],[730,628],[820,628],[1080,628]],
+    [[40,754],[157,754],[282,754],[546,754],[820,754],[950,754],[1080,754]],
+    [[40,45],[40,235],[40,474],[40,628],[40,754]],
+    [[282,45],[282,235],[282,474],[282,628],[282,754]],
+    [[820,45],[820,235],[820,434],[820,628],[820,754]],
+    [[1080,45],[1080,235],[1080,628],[1080,754]]
+  ],
+  "gates": [
+    {"id":"west","name":"Gate W","point":[0,235],"join":[40,235]},
+    {"id":"north","name":"Gate N","point":[820,0],"join":[820,45]},
+    {"id":"east","name":"Gate E","point":[1120,628],"join":[1080,628]},
+    {"id":"southgate","name":"Gate S","point":[282,800],"join":[282,754]}
+  ],
+  "areas": [
+    {"id":"lawn-a","name":"Meeting lawn A","point":[371,695],"join":[371,628]},
+    {"id":"lawn-b","name":"Meeting lawn B","point":[730,695],"join":[730,628]}
+  ]
+}
