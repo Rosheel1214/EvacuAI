@@ -1,0 +1,70 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; font:15px 'Segoe UI',system-ui,sans-serif; color:#f1f8fe; background:#0b1826; --mint:#82e7cc; --edge:#2c4053; --dim:#b4c9db }
+body,h1 { margin:0 }
+header,.row,.actions,.counter,nav,#detail { display:flex; align-items:center }
+header { height:62px; padding:0 24px; gap:12px; border-bottom:1px solid var(--edge) }
+header strong { font-size:22px; letter-spacing:-.8px }
+header span { padding-left:20px; margin-left:8px; border-left:1px solid var(--edge); font-size:17px; font-weight:600 }
+header small { margin-left:auto; color:var(--dim); font-size:14px }
+main { display:grid; grid-template-columns:clamp(334px,28vw,412px) minmax(0,1fr); min-height:max(500px,calc(100dvh - 62px)) }
+aside { grid-row:1; padding:clamp(14px,1.5vw,25px); background:#101f30; display:flex; flex-direction:column; justify-content:center; gap:clamp(10px,2vh,22px); border-right:1px solid var(--edge) }
+#stage { position:relative; background:radial-gradient(#264155 .8px,transparent 1px) 0 0 / 23px 23px,radial-gradient(#21485d,#0d1e2e); overflow:hidden }
+canvas { display:block; position:absolute; inset:0; width:100%; height:100% }
+nav,.counter,#detail { position:absolute; border-radius:12px; background:#091929f5; padding:5px; border:1px solid #ffffff35; box-shadow:0 3px 10px #0002 }
+.counter { top:16px; left:16px; color:var(--dim); padding:10px 14px; gap:6px; font-size:14px }
+.counter span { color:white; font-weight:700; font-size:17px }
+.counter #arrived { margin-left:9px; color:var(--mint) }
+nav { top:16px; right:16px; gap:3px }
+#detail { left:50%; transform:translateX(-50%); bottom:15px; padding:11px 17px; gap:15px; white-space:nowrap; font-size:14px; font-variant-numeric:tabular-nums }
+#detail strong { color:var(--highlight) }
+.row { justify-content:space-between }
+h1 { font-size:23px; letter-spacing:-.6px }
+#state { font-size:13px; font-weight:600; border-radius:24px; background:#1c403e; color:var(--mint); padding:6px 11px }
+button,select { font:inherit; color:inherit; border-radius:9px; cursor:pointer; border:1px solid #3a5267; padding:11px; background:#182e42; min-width:0 }
+button { font-weight:600 }
+button:hover { filter:brightness(1.15) }
+:disabled { opacity:.55; cursor:wait }
+nav button { padding:8px 11px; font-size:14px; border:none; background:none; color:var(--dim); border-radius:8px }
+nav [aria-pressed=true] { background:#20504d; color:var(--mint) }
+#list { display:grid; gap:clamp(5px,1vh,12px) }
+.track { background:#162a3e; padding:clamp(7px,1.25vh,15px) 12px; text-align:left; border-color:#2d4559 }
+.track[aria-pressed=true] { border-color:var(--color); background:#1d354b }
+.track .row { color:var(--color); gap:12px }
+.track small { margin-left:auto; font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums }
+.track .finished { color:var(--mint) }
+.track .route { display:block; font-size:14px; font-weight:400; margin:4px 0 9px }
+.track i { height:4px; background:#37516a; display:block; border-radius:5px; overflow:hidden }
+.track i span { display:block; height:100%; background:var(--color); transform-origin:left }
+.time { color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums }
+.time strong { color:white; font-size:18px }
+input { width:100%; margin:0; accent-color:var(--mint); cursor:pointer }
+.actions { gap:8px }
+#play { flex:1; background:var(--mint); color:#0b2930; border-color:transparent; font-weight:700 }
+@media(max-height:680px) and (min-width:811px) {
+  header { height:50px }
+  main { min-height:max(455px,calc(100dvh - 50px)) }
+  aside { padding:10px 18px; gap:8px }
+  .track { padding:6px 10px }
+  .track .route { margin:2px 0 6px }
+  .actions>* { padding:9px }
+}
+@media(max-width:810px) {
+  header { height:50px; padding:0 14px; gap:8px }
+  header small { display:none }
+  header span { font-size:15px; padding-left:14px }
+  main { display:block }
+  #stage { height:clamp(305px,43dvh,470px) }
+  aside { padding:12px 14px; gap:9px }
+  nav { top:7px; right:6px; gap:0; padding:2px }
+  nav button { font-size:11px; padding:6px }
+  .counter { left:6px; top:7px; font-size:11px; padding:6px; gap:3px }
+  .counter span { font-size:13px }
+  .counter #arrived { margin-left:3px }
+  #detail { font-size:12px; bottom:7px; gap:8px; padding:8px }
+  #list { order:5; gap:6px }
+  .track { padding:7px 12px }
+  .track .route { margin:3px 0 6px }
+  h1 { font-size:20px }
+}
+
+#action { font-style:normal }
