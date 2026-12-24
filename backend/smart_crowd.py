@@ -40,12 +40,14 @@ class Walker:
         return self.route["distance"] - self.agent.walked
 
 
-def run_crowd(students, routes, chosen):
+def run_crowd(students, routes, chosen, opens=None):
     """Move everyone. chosen[i] is the index of the route that student i follows.
 
     These are the crowd_walk.py rules, plus one more. Students from the same door
     who walk to different gates also keep their gap until their routes split.
+    opens can hold {gate index: seconds} for a gate that opens late.
     """
+    opens = opens or {}
     used = sorted(set(chosen))
     for a in used:
         for b in used:
@@ -100,6 +102,8 @@ def run_crowd(students, routes, chosen):
             agent = walker.agent
             room = max(0, walker.remaining - merge_limit(walker, ahead))
             room = min(room, split_room(walker, agent.walked, before))
+            if tick < opens.get(walker.route["gate"], 0) * HZ:
+                room = min(room, max(0, walker.remaining - GAP))  # Queue at the gate.
             agent.advance(min(room, agent.speed / HZ) / agent.speed)
             walker.record["steps"].append(round(agent.walked, 6))
             ahead.append(walker)
