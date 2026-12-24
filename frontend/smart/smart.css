@@ -1,0 +1,111 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; font:15px 'Segoe UI',system-ui,sans-serif; color:#f1f8fe; background:#0b1826; --mint:#82e7cc; --edge:#2c4053; --dim:#b4c9db }
+body,h1 { margin:0 }
+header,.row,.actions,.counter,nav,#detail { display:flex; align-items:center }
+header { height:62px; padding:0 24px; gap:12px; border-bottom:1px solid var(--edge) }
+header strong { font-size:22px; letter-spacing:-.8px }
+header span { padding-left:20px; margin-left:8px; border-left:1px solid var(--edge); font-size:17px; font-weight:600 }
+header small { margin-left:auto; color:var(--dim); font-size:14px }
+main { display:grid; grid-template-columns:clamp(334px,28vw,412px) minmax(0,1fr); min-height:max(500px,calc(100dvh - 62px)) }
+aside { grid-row:1; padding:clamp(14px,1.5vw,25px); background:#101f30; display:flex; flex-direction:column; justify-content:center; gap:clamp(10px,2vh,22px); border-right:1px solid var(--edge) }
+#stage { position:relative; background:radial-gradient(#264155 .8px,transparent 1px) 0 0 / 23px 23px,radial-gradient(#21485d,#0d1e2e); overflow:hidden }
+canvas { display:block; position:absolute; inset:0; width:100%; height:100% }
+.row { justify-content:space-between }
+h1 { font-size:23px; letter-spacing:-.6px }
+#state { font-size:13px; font-weight:600; border-radius:24px; background:#1c403e; color:var(--mint); padding:6px 11px }
+button,select { font:inherit; color:inherit; border-radius:9px; cursor:pointer; border:1px solid #3a5267; padding:11px; background:#182e42; min-width:0 }
+button { font-weight:600 }
+button:hover { filter:brightness(1.15) }
+:disabled { opacity:.55; cursor:wait }
+.track { background:#162a3e; padding:clamp(7px,1.25vh,15px) 12px; text-align:left; border-color:#2d4559 }
+.track[aria-pressed=true] { border-color:var(--color); background:#1d354b }
+.track .row { color:var(--color); gap:12px }
+.track small { margin-left:auto; font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums }
+.track i { height:4px; background:#37516a; display:block; border-radius:5px; overflow:hidden }
+.track i span { display:block; height:100%; background:var(--color); transform-origin:left }
+.time { color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums }
+.time strong { color:white; font-size:18px }
+input { width:100%; margin:0; accent-color:var(--mint); cursor:pointer }
+.actions { gap:8px }
+#play { flex:1; background:var(--mint); color:#0b2930; border-color:transparent; font-weight:700 }
+@media(max-height:680px) and (min-width:811px) {
+  header { height:50px }
+  main { min-height:max(455px,calc(100dvh - 50px)) }
+  aside { padding:10px 18px; gap:8px }
+  .track { padding:6px 10px }
+  .actions>* { padding:9px }
+}
+@media(max-width:810px) {
+  header { height:50px; padding:0 14px; gap:8px }
+  header small { display:none }
+  header span { font-size:15px; padding-left:14px }
+  main { display:block }
+  #stage { height:clamp(305px,43dvh,470px) }
+  aside { padding:12px 14px; gap:9px }
+  .track { padding:7px 12px }
+  h1 { font-size:20px }
+}
+
+aside { gap:clamp(10px,2vh,19px) }
+#sizes,#counts {display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+#sizes button {font-size:17px; padding:9px}
+#sizes [aria-pressed=true],#all[aria-pressed=true] {color:var(--mint); border-color:#60ccba; background:#1b4745}
+#counts {text-align:center; font-size:13px; color:var(--dim); padding:10px 0 14px; border-bottom:1px solid var(--edge)}
+#counts strong {display:block;color:white;font-size:25px;font-variant-numeric:tabular-nums}
+#counts div+div {border-left:1px solid var(--edge)}
+#arrived {color:var(--mint)!important}
+#list {display:grid;gap:7px}
+.track {padding:11px 13px}
+.track i {margin-top:8px}
+.track small {font-size:14px}
+.heading small {color:var(--dim)}
+#summary,#detail,#all {position:absolute;background:#091929f5;border:1px solid #ffffff35;border-radius:10px;padding:11px 14px;box-shadow:0 4px 12px #0015;font-size:14px}
+#summary {left:15px;top:15px;color:#d6e8f5}
+#all {top:15px;right:15px}
+#detail {bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;text-align:center;color:#e1f3ff;line-height:1.4}
+@media(max-height:700px) and (min-width:811px) {
+ aside {gap:9px;padding:14px 18px}
+ .track {padding:7px 10px}
+ #sizes button {padding:6px}
+ #counts {padding:2px 0 9px}
+ #counts strong {font-size:21px}
+}
+@media(max-width:810px) {
+ #summary,#all,#detail {font-size:12px;padding:8px}
+ #summary {top:7px;left:7px}
+ #all {top:7px;right:7px}
+ #detail {bottom:7px}
+ .heading {order:4}
+ #list {order:5}
+ #counts {padding:0 0 8px}
+ #counts strong {font-size:21px}
+ aside {gap:9px}
+}
+
+/* The two plans and their full-run results. */
+#modes {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+#modes button {padding:9px}
+#modes [aria-pressed=true] {color:#0b2930; border-color:transparent; background:var(--mint)}
+#compare {width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+#compare th {font-weight:400; color:var(--dim); text-align:left; padding:3px 0}
+#compare td,#compare thead th+th {text-align:right}
+#compare td {font-weight:700}
+#compare td:last-child {color:var(--mint)}
+aside {gap:clamp(8px,1.5vh,16px)}
+.track {padding:clamp(6px,1vh,11px) 13px}
+
+/* Laptop screens. Keep Start and Reset in view without scrolling. */
+@media(max-height:760px) and (min-width:811px) {
+  header {height:46px}
+  main {min-height:max(455px,calc(100dvh - 46px))}
+  aside {gap:7px; padding:8px 18px}
+  h1 {font-size:20px}
+  #sizes button,#modes button {padding:5px}
+  #counts {padding:0 0 6px}
+  #counts strong {font-size:20px}
+  #list {gap:5px}
+  .track {padding:5px 11px}
+  .track i {margin-top:4px}
+  #compare th {padding:1px 0}
+  .actions>* {padding:7px}
+}
