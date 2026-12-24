@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .crowd_walk import GAP, HZ, SIZES, campus, graph, routes as nearest_routes, shared_length
+from .explain import explain_plan
 from .gate_plan import (CAPACITY, SLOT, compatible, find_options, make_students,
                         plan_gates, shared_start)
 from .student import Student
@@ -151,6 +152,7 @@ def compare(size):
                if a["gate"] != nearest_routes[s["building"]]["gate"]]
     return {"basic": {**basic, "summary": summary(basic)},
             "smart": {**smart, "summary": summary(smart)},
+            "why": explain_plan(students, options, plan, limits, campus),
             "changed": [students[i]["id"] for i in changed],
             "capacity": CAPACITY, "slot": SLOT}
 

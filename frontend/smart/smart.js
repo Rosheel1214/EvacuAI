@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const stage = $('stage'), slider = $('clock'), ink = '#0b1b2e';
 const colors=['#ffb270','#85f4d8','#a6caff','#ffdbe9'];
 const sizeButtons=[...document.querySelectorAll('#sizes button')];
-let campus,art,run,runs,mode='basic',w,h,ctx,zoom,left,top,frame,origin,offset;
+let campus,art,run,runs,mode='basic',picked=-1,shown=[],w,h,ctx,zoom,left,top,frame,origin,offset;
 let time=0,playing=false,rate=1,focus=-1;
 const gates=[];
 function screen(point) {
@@ -132,8 +132,9 @@ function paint() {
   const tick=time*run.hz;
   let inside=0,arrived=0,held=0;
   const visible=[];
+  if(picked>=0) showRoute(run.routes[run.students[picked].route]);
   gates.forEach(g=>g.arrived=0);
-  for(const s of run.students){
+  for(const [n,s] of run.students.entries()){
     const r=run.routes[s.route];
     const local=tick-s.start;
     if (local<0){inside++;continue;}
@@ -143,17 +144,20 @@ function paint() {
     if (change===0) held++;
     if (focus<0 || r.gate===focus){
       const [x,y,facing]=locationAt(r,d);
-      visible.push({x,y,facing,d,color:colors[r.gate],active:change>0});
+      visible.push({n,x,y,facing,d,color:colors[r.gate],active:change>0});
     }
   }
   // Tiny screens use dots so each student remains separately visible.
   visible.sort((a,b)=>a.y-b.y);
+  shown=visible;
   for (const p of visible) {
     const radius=Math.max(3,Math.min(8,zoom*9));
     oval(ctx,p.x,p.y,radius,radius,ink);
     oval(ctx,p.x,p.y,radius-1.5,radius-1.5,p.color);
     if(zoom>=.43) student(ctx,p.x,p.y,p.facing,p.d,p.color,p.active);
   }
+  const chosen=visible.find(p=>p.n===picked);
+  if(chosen) tag(chosen);
   gates.forEach(g=>{
     g.count.textContent=g.arrived+' / '+g.total;
     g.progress.style.transform='scaleX('+(g.total?g.arrived/g.total:0)+')';
@@ -172,6 +176,64 @@ function paint() {
     :mode==='basic'?'Every student walks to the nearest gate.'
     :runs.changed.length+' students were given a quieter gate.';
 }
+
+// Highlight the picked student and their route.
+function showRoute(route){
+  if(focus>=0 && route.gate!==focus) return;
+  const path=route.points.map(screen);
+  stroke(ctx,path,'#ffffff',8);
+  stroke(ctx,path,colors[route.gate],4);
+}
+function tag({x,y}){
+  const lift=zoom>=.43?48*Math.min(.92,zoom*.86):14;
+  ctx.beginPath();ctx.ellipse(x,y,15,9,0,0,Math.PI*2);
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.font='bold 12px "Segoe UI",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x-22,y-lift-20,44,18,5);ctx.fill();
+  ctx.fillStyle=ink;ctx.fillText(run.students[picked].id,x,y-lift-11);
+}
+function pick(n){
+  picked=n;
+  $('who').value=n<0?'':n;
+  $('answer').hidden=n<0;
+  if(n>=0) explain();
+  paint();
+}
+function explain(){
+  const s=run.students[picked],why=runs.why[picked],route=run.routes[s.route];
+  const arrival=((s.start+s.steps.length-1)/run.hz).toFixed(1);
+  const basic=mode==='basic';
+  $('reason').textContent=basic
+    ?s.id+' starts at '+route.name+' and walks to the nearest gate, '+gates[route.gate].name+'. This rule never checks for queues.'
+    :s.id+' starts at '+route.name+'. '+why.reason;
+  $('others').replaceChildren(...why.options.map(o=>{
+    const row=document.createElement('tr');
+    const mine=o.gate===route.gate;
+    row.className=mine?'chosen':'';
+    const note=basic?(mine?'Nearest':''):o.note;
+    for(const text of [o.name,o.distance===null?'—':o.distance+' units',note]){
+      const cell=document.createElement('td');cell.textContent=text;row.append(cell);
+    }
+    row.firstChild.style.color=colors[o.gate];
+    return row;
+  }));
+  const late=!basic && arrival>=(why.slot+1)*runs.slot;
+  $('actual').textContent='Reaches the gate at '+arrival+' s in this simulation.'
+    +(late?' That is after the planned time, because the queue moved in a different order.':'');
+}
+$('who').onchange=()=>pick($('who').value===''?-1:Number($('who').value));
+$('people').onclick=e=>{
+  const box=$('people').getBoundingClientRect();
+  const x=e.clientX-box.left,y=e.clientY-box.top;
+  let best=-1,near=26;
+  for(const p of shown){
+    // Students are drawn upwards from their feet, so aim for the middle of the body.
+    const d=Math.hypot(p.x-x,p.y-(zoom>=.43?16*zoom:0)-y);
+    if(d<near){near=d;best=p.n;}
+  }
+  pick(best);
+};
 
 function selectGate(i) {
   focus=i;
@@ -218,6 +280,7 @@ function choose(name){
   $('basic').setAttribute('aria-pressed',name==='basic');
   $('smart').setAttribute('aria-pressed',name==='smart');
   layout();controls();
+  if(picked>=0) explain();
 }
 $('basic').onclick=()=>choose('basic');
 $('smart').onclick=()=>choose('smart');
@@ -249,6 +312,10 @@ async function load(size){
       $(name+'Last').textContent=next.summary.last_arrival.toFixed(1)+' s';
       $(name+'Wait').textContent=next.summary.average_wait.toFixed(1)+' s';
     }
+    picked=-1;
+    $('who').replaceChildren(new Option('Click a student',''),
+      ...runs.basic.students.map((s,n)=>new Option(s.id+(runs.why[n].moved?' (moved)':''),n)));
+    $('answer').hidden=true;
     time=0;
     choose(mode);
     sizeButtons.forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===size));

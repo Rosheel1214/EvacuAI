@@ -94,6 +94,20 @@ aside { gap:clamp(10px,2vh,19px) }
 aside {gap:clamp(8px,1.5vh,16px)}
 .track {padding:clamp(6px,1vh,11px) 13px}
 
+/* Explains one student's gate. It takes the place of the gate list while open. */
+#why {font-size:14px}
+#why label {font-weight:700}
+#why select {padding:4px 6px; font-size:13px; max-width:170px}
+#why p {margin:clamp(5px,1vh,10px) 0; line-height:1.35}
+#why table {width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+#why td {padding:clamp(1px,.4vh,4px) 0; white-space:nowrap}
+#why td:nth-child(2) {text-align:right; padding-right:12px; color:var(--dim)}
+#why td:last-child {white-space:normal}
+#why tr.chosen td:last-child {color:var(--mint); font-weight:700}
+#why #actual {margin-bottom:0; color:var(--dim); font-size:13px}
+aside:has(#answer:not([hidden])) :is(.heading,#list,#compare) {display:none}
+#people {cursor:pointer}
+
 /* Laptop screens. Keep Start and Reset in view without scrolling. */
 @media(max-height:760px) and (min-width:811px) {
   header {height:46px}
@@ -130,4 +144,7 @@ aside {gap:clamp(8px,1.5vh,16px)}
   #compare {font-size:13px}
   .time strong {font-size:16px}
   .actions>* {padding:4px}
+  #why {font-size:13px}
+  #why select {padding:1px 4px; font-size:12px}
+  #why table,#why #actual {font-size:12px}
 }

@@ -76,6 +76,12 @@ def compatible(a, b):
     return common == shared_start(a, b)
 
 
+def first_slot(student, option, opens=None):
+    """The first time slot in which this student could be at the gate."""
+    arrival = student["door_wait"] + option["distance"] / student["speed"] + option["delay"]
+    return int(max(arrival, (opens or {}).get(option["gate"], 0)) // SLOT)
+
+
 def plan_gates(students, options, capacity, seed=21, opens=None):
     """Return a gate and slot for every student. capacity holds one limit per gate.
 
@@ -84,7 +90,6 @@ def plan_gates(students, options, capacity, seed=21, opens=None):
     """
     if any(limit < 0 for limit in capacity.values()):
         raise ValueError("A gate limit cannot be negative.")
-    opens = opens or {}
     usable = {key: o for key, o in options.items() if capacity.get(key[1], 0) > 0}
     stranded = [i for i, s in enumerate(students)
                 if not any(b == s["building"] for b, _ in usable)]
@@ -99,8 +104,7 @@ def plan_gates(students, options, capacity, seed=21, opens=None):
         s = students[i]
         for (b, g), o in usable.items():
             if b == s["building"]:
-                arrival = s["door_wait"] + o["distance"] / s["speed"] + o["delay"]
-                earliest[i, g] = int(max(arrival, opens.get(g, 0)) // SLOT)
+                earliest[i, g] = first_slot(s, o, opens)
     horizon = max(earliest.values()) + ceil(len(planned) / min(
         capacity[g] for _, g in usable)) + 1
 

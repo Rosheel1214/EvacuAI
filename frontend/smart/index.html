@@ -36,6 +36,14 @@
         <div><strong id="outside">—</strong>On paths</div>
         <div><strong id="arrived">—</strong>Arrived</div>
       </div>
+      <div id="why">
+        <div class="row"><label for="who">Why this gate?</label><select id="who" disabled><option value="">Click a student</option></select></div>
+        <div id="answer" hidden>
+          <p id="reason" role="status"></p>
+          <table><tbody id="others"></tbody></table>
+          <p id="actual"></p>
+        </div>
+      </div>
       <div class="row heading"><strong>Gate arrivals</strong><small>Arrived / assigned</small></div>
       <div id="list" aria-label="Focus on a gate"></div>
       <table id="compare">
