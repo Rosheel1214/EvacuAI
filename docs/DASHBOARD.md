@@ -17,6 +17,7 @@ The page works straight away. The terminal prints "Everything is ready." when al
 | Emergencies | Five scenarios, a live chart, the queue at every gate, and each student's story |
 | Gate plan | Nearest gate against the AI plan, and why each student got their gate |
 | Uncertain gate | Bayes' rule and the choice between two plans |
+| Results | The comparison of all three methods, with graphs and every number |
 
 ## What the numbers mean
 
