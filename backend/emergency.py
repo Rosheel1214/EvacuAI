@@ -190,6 +190,13 @@ def room_ahead(walker, others, before, moved):
     return room
 
 
+def fixed_policy(walkers, hazards, first):
+    """Shortest path only. A student whose route is no longer safe never gets another."""
+    for w in walkers:
+        if w.state == "stranded" or not w.route_is_safe(hazards):
+            yield w, None
+
+
 def nearest_policy(walkers, hazards, first):
     """Go to the nearest open gate. Choose again only when the route is not safe."""
     for w in walkers:
@@ -218,7 +225,7 @@ def ai_policy(walkers, hazards, first):
         yield w, None if chosen is None else options[i, chosen["gate"]]
 
 
-POLICIES = {"nearest": nearest_policy, "ai": ai_policy}
+POLICIES = {"fixed": fixed_policy, "nearest": nearest_policy, "ai": ai_policy}
 
 
 def run_emergency(people, first_routes, events, policy):

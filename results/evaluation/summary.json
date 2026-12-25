@@ -1,0 +1,603 @@
+{
+  "crowds": 20,
+  "first_seed": 100,
+  "runs": 900,
+  "groups": [
+    {
+      "size": 25,
+      "scenario": "1-normal",
+      "name": "Normal day",
+      "crowds": 20,
+      "saved_average": 0.2,
+      "saved_least": 0.0,
+      "saved_most": 1.8,
+      "faster": 4,
+      "equal": 16,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 22.7,
+          "stranded": 0,
+          "wait_each": 1.55,
+          "longest_queue": 3.0,
+          "needed_route": 0,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 22.7,
+          "stranded": 0,
+          "wait_each": 1.55,
+          "longest_queue": 3.0,
+          "needed_route": 0,
+          "found_route": 0
+        },
+        "ai": {
+          "last_out": 22.4,
+          "stranded": 0,
+          "wait_each": 1.5,
+          "longest_queue": 2.6,
+          "needed_route": 0,
+          "found_route": 0
+        }
+      }
+    },
+    {
+      "size": 25,
+      "scenario": "2-building-fire",
+      "name": "Building fire",
+      "crowds": 20,
+      "saved_average": 0.2,
+      "saved_least": -0.2,
+      "saved_most": 2.2,
+      "faster": 2,
+      "equal": 17,
+      "slower": 1,
+      "methods": {
+        "fixed": {
+          "last_out": 22.3,
+          "stranded": 0.6,
+          "wait_each": 1.53,
+          "longest_queue": 2.9,
+          "needed_route": 11,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 24.0,
+          "stranded": 0,
+          "wait_each": 1.54,
+          "longest_queue": 2.9,
+          "needed_route": 11,
+          "found_route": 11
+        },
+        "ai": {
+          "last_out": 23.9,
+          "stranded": 0,
+          "wait_each": 1.51,
+          "longest_queue": 2.7,
+          "needed_route": 11,
+          "found_route": 11
+        }
+      }
+    },
+    {
+      "size": 25,
+      "scenario": "3-main-gate-closed",
+      "name": "Main gate closes",
+      "crowds": 20,
+      "saved_average": 0.1,
+      "saved_least": 0.0,
+      "saved_most": 1.2,
+      "faster": 2,
+      "equal": 18,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 20.5,
+          "stranded": 6.7,
+          "wait_each": 1.53,
+          "longest_queue": 3.0,
+          "needed_route": 133,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 43.4,
+          "stranded": 0,
+          "wait_each": 1.58,
+          "longest_queue": 3.2,
+          "needed_route": 133,
+          "found_route": 133
+        },
+        "ai": {
+          "last_out": 43.4,
+          "stranded": 0,
+          "wait_each": 1.51,
+          "longest_queue": 2.9,
+          "needed_route": 125,
+          "found_route": 125
+        }
+      }
+    },
+    {
+      "size": 25,
+      "scenario": "4-blocked-paths",
+      "name": "Several paths blocked",
+      "crowds": 20,
+      "saved_average": 0.1,
+      "saved_least": 0.0,
+      "saved_most": 1.2,
+      "faster": 2,
+      "equal": 18,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 22.0,
+          "stranded": 2.3,
+          "wait_each": 1.5,
+          "longest_queue": 2.8,
+          "needed_route": 46,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 32.5,
+          "stranded": 0,
+          "wait_each": 1.5,
+          "longest_queue": 2.9,
+          "needed_route": 46,
+          "found_route": 46
+        },
+        "ai": {
+          "last_out": 32.4,
+          "stranded": 0,
+          "wait_each": 1.46,
+          "longest_queue": 2.5,
+          "needed_route": 42,
+          "found_route": 42
+        }
+      }
+    },
+    {
+      "size": 25,
+      "scenario": "5-everything",
+      "name": "Everything together",
+      "crowds": 20,
+      "saved_average": 0.1,
+      "saved_least": 0.0,
+      "saved_most": 1.8,
+      "faster": 2,
+      "equal": 18,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 19.8,
+          "stranded": 7.2,
+          "wait_each": 1.51,
+          "longest_queue": 2.9,
+          "needed_route": 144,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 44.7,
+          "stranded": 0.1,
+          "wait_each": 1.62,
+          "longest_queue": 3.1,
+          "needed_route": 155,
+          "found_route": 154
+        },
+        "ai": {
+          "last_out": 44.6,
+          "stranded": 0.1,
+          "wait_each": 1.58,
+          "longest_queue": 3.0,
+          "needed_route": 152,
+          "found_route": 151
+        }
+      }
+    },
+    {
+      "size": 50,
+      "scenario": "1-normal",
+      "name": "Normal day",
+      "crowds": 20,
+      "saved_average": 2.8,
+      "saved_least": 0.4,
+      "saved_most": 6.4,
+      "faster": 20,
+      "equal": 0,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 31.6,
+          "stranded": 0,
+          "wait_each": 4.27,
+          "longest_queue": 8.7,
+          "needed_route": 0,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 31.6,
+          "stranded": 0,
+          "wait_each": 4.27,
+          "longest_queue": 8.7,
+          "needed_route": 0,
+          "found_route": 0
+        },
+        "ai": {
+          "last_out": 28.9,
+          "stranded": 0,
+          "wait_each": 3.69,
+          "longest_queue": 6.9,
+          "needed_route": 0,
+          "found_route": 0
+        }
+      }
+    },
+    {
+      "size": 50,
+      "scenario": "2-building-fire",
+      "name": "Building fire",
+      "crowds": 20,
+      "saved_average": 3.2,
+      "saved_least": -0.2,
+      "saved_most": 7.2,
+      "faster": 17,
+      "equal": 1,
+      "slower": 2,
+      "methods": {
+        "fixed": {
+          "last_out": 31.0,
+          "stranded": 3.4,
+          "wait_each": 3.85,
+          "longest_queue": 8.5,
+          "needed_route": 67,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 35.0,
+          "stranded": 0,
+          "wait_each": 4.34,
+          "longest_queue": 9.3,
+          "needed_route": 67,
+          "found_route": 67
+        },
+        "ai": {
+          "last_out": 31.8,
+          "stranded": 0,
+          "wait_each": 3.6,
+          "longest_queue": 7,
+          "needed_route": 66,
+          "found_route": 66
+        }
+      }
+    },
+    {
+      "size": 50,
+      "scenario": "3-main-gate-closed",
+      "name": "Main gate closes",
+      "crowds": 20,
+      "saved_average": 1.7,
+      "saved_least": -0.4,
+      "saved_most": 5.0,
+      "faster": 16,
+      "equal": 3,
+      "slower": 1,
+      "methods": {
+        "fixed": {
+          "last_out": 26.6,
+          "stranded": 14.6,
+          "wait_each": 3.79,
+          "longest_queue": 8.5,
+          "needed_route": 291,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 47.5,
+          "stranded": 0,
+          "wait_each": 4.15,
+          "longest_queue": 9.4,
+          "needed_route": 291,
+          "found_route": 291
+        },
+        "ai": {
+          "last_out": 45.7,
+          "stranded": 0,
+          "wait_each": 3.67,
+          "longest_queue": 7,
+          "needed_route": 237,
+          "found_route": 237
+        }
+      }
+    },
+    {
+      "size": 50,
+      "scenario": "4-blocked-paths",
+      "name": "Several paths blocked",
+      "crowds": 20,
+      "saved_average": 0.2,
+      "saved_least": -0.4,
+      "saved_most": 4.2,
+      "faster": 3,
+      "equal": 16,
+      "slower": 1,
+      "methods": {
+        "fixed": {
+          "last_out": 28.7,
+          "stranded": 7.2,
+          "wait_each": 3.76,
+          "longest_queue": 7.7,
+          "needed_route": 143,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 36.5,
+          "stranded": 0,
+          "wait_each": 3.78,
+          "longest_queue": 7.7,
+          "needed_route": 143,
+          "found_route": 143
+        },
+        "ai": {
+          "last_out": 36.2,
+          "stranded": 0,
+          "wait_each": 3.43,
+          "longest_queue": 6.3,
+          "needed_route": 121,
+          "found_route": 121
+        }
+      }
+    },
+    {
+      "size": 50,
+      "scenario": "5-everything",
+      "name": "Everything together",
+      "crowds": 20,
+      "saved_average": 1.6,
+      "saved_least": -0.2,
+      "saved_most": 4.4,
+      "faster": 16,
+      "equal": 2,
+      "slower": 2,
+      "methods": {
+        "fixed": {
+          "last_out": 24.0,
+          "stranded": 17.9,
+          "wait_each": 3.27,
+          "longest_queue": 7.8,
+          "needed_route": 358,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 52.4,
+          "stranded": 1.2,
+          "wait_each": 4.17,
+          "longest_queue": 9.8,
+          "needed_route": 425,
+          "found_route": 401
+        },
+        "ai": {
+          "last_out": 50.8,
+          "stranded": 1.4,
+          "wait_each": 3.65,
+          "longest_queue": 7.8,
+          "needed_route": 368,
+          "found_route": 340
+        }
+      }
+    },
+    {
+      "size": 100,
+      "scenario": "1-normal",
+      "name": "Normal day",
+      "crowds": 20,
+      "saved_average": 8.9,
+      "saved_least": 2.4,
+      "saved_most": 15.6,
+      "faster": 20,
+      "equal": 0,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 49.6,
+          "stranded": 0,
+          "wait_each": 11.26,
+          "longest_queue": 15.7,
+          "needed_route": 0,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 49.6,
+          "stranded": 0,
+          "wait_each": 11.26,
+          "longest_queue": 15.7,
+          "needed_route": 0,
+          "found_route": 0
+        },
+        "ai": {
+          "last_out": 40.7,
+          "stranded": 0,
+          "wait_each": 9.27,
+          "longest_queue": 13.8,
+          "needed_route": 0,
+          "found_route": 0
+        }
+      }
+    },
+    {
+      "size": 100,
+      "scenario": "2-building-fire",
+      "name": "Building fire",
+      "crowds": 20,
+      "saved_average": 13.6,
+      "saved_least": 5.2,
+      "saved_most": 24.0,
+      "faster": 20,
+      "equal": 0,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 48.9,
+          "stranded": 6.3,
+          "wait_each": 10.18,
+          "longest_queue": 14.9,
+          "needed_route": 127,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 56.0,
+          "stranded": 0,
+          "wait_each": 11.81,
+          "longest_queue": 19.1,
+          "needed_route": 127,
+          "found_route": 127
+        },
+        "ai": {
+          "last_out": 42.4,
+          "stranded": 0,
+          "wait_each": 8.86,
+          "longest_queue": 13.8,
+          "needed_route": 119,
+          "found_route": 119
+        }
+      }
+    },
+    {
+      "size": 100,
+      "scenario": "3-main-gate-closed",
+      "name": "Main gate closes",
+      "crowds": 20,
+      "saved_average": 7.8,
+      "saved_least": 2.2,
+      "saved_most": 19.4,
+      "faster": 20,
+      "equal": 0,
+      "slower": 0,
+      "methods": {
+        "fixed": {
+          "last_out": 43.2,
+          "stranded": 29,
+          "wait_each": 8.66,
+          "longest_queue": 15.2,
+          "needed_route": 580,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 57.1,
+          "stranded": 0,
+          "wait_each": 10.89,
+          "longest_queue": 17.9,
+          "needed_route": 580,
+          "found_route": 580
+        },
+        "ai": {
+          "last_out": 49.3,
+          "stranded": 0,
+          "wait_each": 9.44,
+          "longest_queue": 15.6,
+          "needed_route": 416,
+          "found_route": 416
+        }
+      }
+    },
+    {
+      "size": 100,
+      "scenario": "4-blocked-paths",
+      "name": "Several paths blocked",
+      "crowds": 20,
+      "saved_average": 2.6,
+      "saved_least": -2.0,
+      "saved_most": 15.0,
+      "faster": 16,
+      "equal": 3,
+      "slower": 1,
+      "methods": {
+        "fixed": {
+          "last_out": 40.3,
+          "stranded": 22.4,
+          "wait_each": 7.6,
+          "longest_queue": 12.6,
+          "needed_route": 448,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 47.4,
+          "stranded": 0,
+          "wait_each": 9.25,
+          "longest_queue": 14.5,
+          "needed_route": 448,
+          "found_route": 448
+        },
+        "ai": {
+          "last_out": 44.8,
+          "stranded": 0,
+          "wait_each": 8.11,
+          "longest_queue": 12.7,
+          "needed_route": 304,
+          "found_route": 304
+        }
+      }
+    },
+    {
+      "size": 100,
+      "scenario": "5-everything",
+      "name": "Everything together",
+      "crowds": 20,
+      "saved_average": 6.6,
+      "saved_least": -0.2,
+      "saved_most": 16.2,
+      "faster": 19,
+      "equal": 0,
+      "slower": 1,
+      "methods": {
+        "fixed": {
+          "last_out": 40.3,
+          "stranded": 35.4,
+          "wait_each": 7.3,
+          "longest_queue": 13.8,
+          "needed_route": 707,
+          "found_route": 0
+        },
+        "nearest": {
+          "last_out": 65.9,
+          "stranded": 5.3,
+          "wait_each": 10.1,
+          "longest_queue": 21.8,
+          "needed_route": 834,
+          "found_route": 727
+        },
+        "ai": {
+          "last_out": 59.4,
+          "stranded": 5.4,
+          "wait_each": 8.3,
+          "longest_queue": 15.4,
+          "needed_route": 664,
+          "found_route": 556
+        }
+      }
+    }
+  ],
+  "topics": {
+    "astar_explored": 430,
+    "no_heuristic_explored": 1122,
+    "routes": 40,
+    "bayes_days": 1000,
+    "bayes_average": {
+      "nearest": 55.06,
+      "usual": 47.74,
+      "no_report": 45.16,
+      "with_report": 44.2834
+    },
+    "bayes_worst": {
+      "nearest": 74.8,
+      "usual": 64.4,
+      "no_report": 51.6,
+      "with_report": 64.4
+    }
+  },
+  "ai_left_more_behind": 5,
+  "ai_left_fewer_behind": 0,
+  "ai_first_plan_ms": {
+    "25": 154.45,
+    "50": 1053.65,
+    "100": 8666.85
+  },
+  "computer": "Python 3.13.18 on Linux"
+}
