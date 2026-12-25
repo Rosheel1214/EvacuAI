@@ -3,6 +3,7 @@
   /            Emergencies, with a live chart and the queue at every gate
   /gates/      Gate plan (Milestone 4)
   /uncertain/  Uncertain gate (Milestone 4)
+  /results/    The saved comparison of all methods (Milestone 7)
 
 The older pages still work on their own ports, so there is always a backup.
 """
@@ -20,7 +21,8 @@ from .scenarios import load_scenarios
 from .umt_map import ROOT
 
 FRONTEND = ROOT / "frontend"
-TABS = (("/", "Emergencies"), ("/gates/", "Gate plan"), ("/uncertain/", "Uncertain gate"))
+TABS = (("/", "Emergencies"), ("/gates/", "Gate plan"), ("/uncertain/", "Uncertain gate"),
+        ("/results/", "Results"))
 
 # Only one plan is worked out at a time, so nothing is ever calculated twice.
 planning = Lock()
@@ -75,6 +77,11 @@ def uncertain_page():
     return with_tabs("risk", "/uncertain/")
 
 
+@app.get("/results/", response_class=HTMLResponse)
+def results_page():
+    return with_tabs("results", "/results/")
+
+
 @app.get("/api/play")
 def play_scenario(size: int = 25, scenario: str = "1-normal"):
     if size not in SIZES:
@@ -120,6 +127,9 @@ file_route("/emergency.js", "emergency/emergency.js", "text/javascript")
 file_route("/emergency.css", "emergency/emergency.css", "text/css")
 app.mount("/gates", StaticFiles(directory=FRONTEND / "smart"), name="gates")
 app.mount("/uncertain", StaticFiles(directory=FRONTEND / "risk"), name="uncertain")
+app.mount("/results", StaticFiles(directory=FRONTEND / "results"), name="results")
+app.mount("/evaluation", StaticFiles(directory=ROOT / "results" / "evaluation", check_dir=False),
+          name="evaluation")
 app.mount("/", StaticFiles(directory=FRONTEND / "dashboard"), name="dashboard")
 
 def already_running(port):

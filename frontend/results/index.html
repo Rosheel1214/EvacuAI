@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvacuAI · Results</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="results.css">
+</head>
+<body>
+  <header>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="10" fill="#82e7cc"/>
+      <path d="M7 23l8-9 5 4 7-9m-7 0h7v7" stroke="#0b2430" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      <circle cx="7" cy="23" r="3" fill="#0b2430"/>
+    </svg>
+    <strong>EvacuAI</strong><span>Results</span><small>Classroom simulation</small>
+  </header>
+  <main>
+    <h1>Does the AI get students out faster?</h1>
+    <p id="answer" role="status">Loading the results…</p>
+    <div id="tiles"></div>
+    <div id="charts">
+      <figure id="time"></figure><figure id="stranded"></figure>
+      <figure id="waiting"></figure><figure id="wins"></figure>
+    </div>
+    <h2>Every result</h2>
+    <div class="scroll"><table id="all">
+      <thead>
+        <tr><th rowspan="2">Students</th><th rowspan="2">Scenario</th><th colspan="2">Last one out (s)</th><th colspan="2">AI saves (s)</th><th colspan="3">AI is</th><th colspan="2">Longest queue</th><th colspan="3">Left behind</th></tr>
+        <tr><th>Nearest</th><th>AI</th><th>Average</th><th>Least to most</th><th>Faster</th><th>Equal</th><th>Slower</th><th>Nearest</th><th>AI</th><th>Shortest</th><th>Nearest</th><th>AI</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table></div>
+    <div id="notes">
+      <section>
+        <h2>The three methods</h2>
+        <p><b>Shortest path only.</b> Students take the shortest route and never change it.</p>
+        <p><b>Nearest gate.</b> If the route is not safe, students walk to the nearest open gate.</p>
+        <p><b>AI plan.</b> The AI shares students between the gates, and plans again after each emergency.</p>
+      </section>
+      <section>
+        <h2>Checking the other AI topics</h2>
+        <p id="astar"></p>
+        <p id="bayes"></p>
+      </section>
+      <section>
+        <h2>Limits</h2>
+        <p>The campus, speeds and emergencies are made up. The results are not advice for a real evacuation.</p>
+        <p>Everyone hears about a problem at once and follows the plan. Real people may not.</p>
+        <p id="left"></p>
+        <p id="cost"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="results.js"></script>
+</body>
+</html>
