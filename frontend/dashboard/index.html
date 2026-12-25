@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvacuAI · Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/emergency.css">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="10" fill="#82e7cc"/>
+      <path d="M7 23l8-9 5 4 7-9m-7 0h7v7" stroke="#0b2430" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      <circle cx="7" cy="23" r="3" fill="#0b2430"/>
+    </svg>
+    <strong>EvacuAI</strong><span>Emergencies</span><small>Classroom simulation</small>
+  </header>
+  <main>
+    <section id="stage" aria-label="UMT-inspired classroom campus">
+      <canvas id="map"></canvas><canvas id="people"></canvas>
+      <div id="summary">Loading the campus…</div>
+      <button id="all" aria-pressed="true">Full campus</button>
+      <div id="alert" role="status" hidden></div>
+      <div id="detail"></div>
+    </section>
+    <aside>
+      <div class="row"><h1>Students</h1><b id="state" role="status">Loading</b></div>
+      <div id="sizes" role="group" aria-label="Number of students">
+        <button disabled aria-pressed="true">25</button><button disabled aria-pressed="false">50</button><button disabled aria-pressed="false">100</button>
+      </div>
+      <label class="pickone">Scenario <select id="scenario" disabled></select></label>
+      <p id="story"></p>
+      <div id="modes" role="group" aria-label="How students choose a gate">
+        <button id="basic" disabled aria-pressed="true">Nearest gate</button><button id="smart" disabled aria-pressed="false">AI plan</button>
+      </div>
+      <div id="counts">
+        <div><strong id="indoor">—</strong>Inside</div>
+        <div><strong id="walking">—</strong>Walking</div>
+        <div><strong id="waiting">—</strong>Waiting</div>
+        <div><strong id="arrived">—</strong>Out</div>
+        <div><strong id="stuck">—</strong>Stranded</div>
+        <span id="outside" hidden></span>
+      </div>
+      <div id="why">
+        <div class="row"><label for="who">Follow a student</label><select id="who" disabled><option value="">Click a student</option></select></div>
+        <div id="answer" hidden>
+          <ol id="journey"></ol>
+        </div>
+      </div>
+      <div class="row time"><label for="clock">Simulated time</label><div><strong id="elapsed">0.00</strong> / <span id="total">—</span> s</div></div>
+      <input id="clock" type="range" min="0" step="0.01" value="0" disabled>
+      <div id="marks" aria-hidden="true"></div>
+      <div class="actions">
+        <button id="play" disabled>Start crowd</button>
+        <button id="reset" disabled>Reset</button>
+        <select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+      </div>
+    </aside>
+    <section id="facts" aria-label="Live results">
+      <div class="row"><h2>Students out</h2><small id="moment">at 0.0 s</small></div>
+      <div id="legend">
+        <span data-run="basic"><i></i>Nearest <b id="basicNow">0</b></span>
+        <span data-run="smart"><i></i>AI plan <b id="smartNow">0</b></span>
+      </div>
+      <div id="chart"><svg role="img" aria-label="Students out over time for both methods. The table below has the final numbers."></svg><div id="tip" hidden></div></div>
+      <div class="row"><h2>Gates now</h2><small>waiting · out / going there</small></div>
+      <div id="list" aria-label="Focus on a gate"></div>
+      <table id="compare">
+        <thead><tr><th>Full run</th><th>Nearest</th><th>AI plan</th></tr></thead>
+        <tbody>
+          <tr><th>Got out</th><td id="basicOut"></td><td id="smartOut"></td></tr>
+          <tr><th>Stranded</th><td id="basicStuck"></td><td id="smartStuck"></td></tr>
+          <tr><th>Last one out</th><td id="basicLast"></td><td id="smartLast"></td></tr>
+          <tr><th>New routes found</th><td id="basicNew"></td><td id="smartNew"></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module" src="/dashboard.js"></script>
+  <script type="module" src="/emergency.js"></script>
+</body>
+</html>

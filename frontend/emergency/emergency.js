@@ -6,6 +6,8 @@ const sizeButtons=[...document.querySelectorAll('#sizes button')];
 let campus,art,run,runs,mode='smart',size=25,picked=-1,shown=[],w,h,ctx,zoom,left,top,frame,origin,offset;
 let time=0,playing=false,rate=1,focus=-1;
 const gates=[];
+// Below this zoom, students are drawn as dots because figures would be too small.
+const FIGURES=.36;
 function screen(point) {
   const [x,y]=project(...point);
   return [left+x*zoom,top+y*zoom];
@@ -195,7 +197,7 @@ function paint() {
   if(picked>=0 && ['inside','walking'].includes(stateAt(run.students[picked],tick))) showRoute(legAt(run.students[picked],tick));
   drawLabels(ctx);
   drawHazards(tick);
-  gates.forEach(g=>{g.arrived=0;g.total=0;});
+  gates.forEach(g=>{g.arrived=0;g.total=0;g.waiting=0;});
   for(const [n,s] of run.students.entries()){
     const state=stateAt(s,tick),leg=legAt(s,tick);
     if(state==='stranded') stranded++;
@@ -206,7 +208,7 @@ function paint() {
       waitingInside.set(s.building,(waitingInside.get(s.building)||0)+1);continue;
     }
     const p=positionAt(s,tick);
-    if(state==='walking' && !p.moving) held++;
+    if(state==='walking' && !p.moving){held++;gates[leg.gate].waiting++;}
     if(focus<0 || leg.gate===focus || state==='stranded')
       visible.push({n,x:p.at[0],y:p.at[1],facing:p.facing,d:p.d,color:state==='stranded'?'#ff8f86':colors[leg.gate],active:p.moving});
   }
@@ -217,7 +219,7 @@ function paint() {
     const radius=Math.max(3,Math.min(8,zoom*9));
     oval(ctx,p.x,p.y,radius,radius,ink);
     oval(ctx,p.x,p.y,radius-1.5,radius-1.5,p.color);
-    if(zoom>=.43) student(ctx,p.x,p.y,p.facing,p.d,p.color,p.active);
+    if(zoom>=FIGURES) student(ctx,p.x,p.y,p.facing,p.d,p.color,p.active);
   }
   for(const [b,count] of waitingInside) badge(campus.buildings[b].door,count);
   const chosen=visible.find(p=>p.n===picked);
@@ -243,6 +245,9 @@ function paint() {
     :entry && time-entry.time<6
       ?entry.needed+' needed a new route · '+entry.found+' found one'
     :held+' waiting on paths · '+inside+' still inside buildings';
+  // The dashboard listens to this, so its chart and queues always match the map.
+  document.dispatchEvent(new CustomEvent('evacuai:paint',{detail:{time,runs,mode,gates,inside,arrived,stranded,waiting:held,
+    walking:run.students.length-inside-arrived-stranded-held}}));
 }
 // Students who cannot leave their building.
 function badge(door,count){
@@ -263,7 +268,7 @@ function showRoute(route){
   stroke(ctx,path,colors[route.gate],4);
 }
 function tag({x,y}){
-  const lift=zoom>=.43?48*Math.min(.92,zoom*.86):14;
+  const lift=zoom>=FIGURES?48*Math.min(.92,zoom*.86):14;
   ctx.beginPath();ctx.ellipse(x,y,15,9,0,0,Math.PI*2);
   ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
   ctx.font='bold 12px "Segoe UI",sans-serif';
@@ -281,7 +286,9 @@ function pick(n){
 // The student's story, told with the same recording.
 function explain(){
   const s=run.students[picked],hz=run.hz,home=campus.buildings[s.building].name;
-  const steps=[[0,'Starts in '+home+'. Heading for '+gates[s.legs[0].gate].name+'.']];
+  // The dashboard also sends the reason behind the AI's first choice.
+  const reason=mode==='smart' && runs.why?' '+runs.why[picked]:'';
+  const steps=[[0,'Starts in '+home+'. Heading for '+gates[s.legs[0].gate].name+'.'+reason]];
   if(s.start) steps.push([s.start/hz,'Leaves the building.']);
   for(const leg of s.legs.slice(1)){
     const event=run.log.findLast(e=>e.time<=leg.tick/hz+1e-8);
@@ -307,7 +314,7 @@ $('people').onclick=e=>{
   let best=-1,near=26;
   for(const p of shown){
     // Students are drawn upwards from their feet, so aim for the middle of the body.
-    const d=Math.hypot(p.x-x,p.y-(zoom>=.43?16*zoom:0)-y);
+    const d=Math.hypot(p.x-x,p.y-(zoom>=FIGURES?16*zoom:0)-y);
     if(d<near){near=d;best=p.n;}
   }
   pick(best);
