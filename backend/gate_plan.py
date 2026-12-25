@@ -82,11 +82,12 @@ def first_slot(student, option, opens=None):
     return int(max(arrival, (opens or {}).get(option["gate"], 0)) // SLOT)
 
 
-def plan_gates(students, options, capacity, seed=21, opens=None):
+def plan_gates(students, options, capacity, seed=21, opens=None, may_cross=False):
     """Return a gate and slot for every student. capacity holds one limit per gate.
 
     seed only changes the order the solver searches in. The gates stay the same.
     opens can hold {gate index: seconds} for a gate that opens late.
+    may_cross=True drops constraint 3. The Milestone 5 engine lets groups cross safely.
     """
     if any(limit < 0 for limit in capacity.values()):
         raise ValueError("A gate limit cannot be negative.")
@@ -132,7 +133,7 @@ def plan_gates(students, options, capacity, seed=21, opens=None):
     keys = sorted(used)
     for n, a in enumerate(keys):
         for b in keys[n+1:]:
-            if not compatible(usable[a], usable[b]):
+            if not may_cross and not compatible(usable[a], usable[b]):
                 model.add_at_most_one(used[a], used[b])
 
     last = model.new_int_var(0, horizon, "last_slot")

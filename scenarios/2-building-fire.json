@@ -1,0 +1,8 @@
+{
+  "id": "2-building-fire",
+  "name": "Building fire",
+  "description": "A fire beside SEN Building blocks the walk towards Gate W.",
+  "events": [
+    {"time": 4, "name": "Fire beside SEN Building", "fires": [{"center": [370, 215], "radius": 55}]}
+  ]
+}

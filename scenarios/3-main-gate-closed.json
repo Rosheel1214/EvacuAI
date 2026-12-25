@@ -1,0 +1,8 @@
+{
+  "id": "3-main-gate-closed",
+  "name": "Main gate closes",
+  "description": "Gate N shuts while students are walking to it.",
+  "events": [
+    {"time": 12, "name": "Gate N closes", "close_gates": ["north"]}
+  ]
+}
