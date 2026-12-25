@@ -1,0 +1,8 @@
+{
+  "id": "4-blocked-paths",
+  "name": "Several paths blocked",
+  "description": "Three paths are blocked at once, so students must go around.",
+  "events": [
+    {"time": 10, "name": "Three paths blocked", "block_paths": [[[820, 235], [820, 434]], [[40, 235], [40, 474]], [[282, 754], [546, 754]]]}
+  ]
+}
