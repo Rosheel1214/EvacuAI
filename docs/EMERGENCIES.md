@@ -18,7 +18,7 @@ Each one is a file in the `scenarios` folder.
 | --- | --- |
 | Normal day | Nothing goes wrong |
 | Building fire | At 4 s, a fire beside SEN Building blocks the walk towards Gate W |
-| Main gate closes | At 12 s, Gate N closes. We chose Gate N as the main gate because the longest queue forms there |
+| Main gate closes | At 12 s, Gate N closes. Gate N was chosen as the main gate because the longest queue forms there |
 | Several paths blocked | At 10 s, three paths are blocked |
 | Everything together | Fire at 4 s, Main Block's door path blocked at 6 s, Gate N closes at 12 s |
 
@@ -50,7 +50,7 @@ Time when the last student who can leave gets out.
 | Several paths blocked | 44.0 s | 44.0 s | 0 |
 | Everything together | 70.6 s | 60.4 s | 6 |
 
-The AI plan is not always faster. We closed each of the four gates at 3, 8, 12, 16 and 24 seconds, with 25, 50 and 100 students. In those 60 cases the AI plan was faster in 28, equal in 27 and slower in 5. The worst case was Gate E closing at 24 s with 100 students. The AI had sent extra students to Gate E, so more of them had to turn back.
+The AI plan is not always faster. A separate check closed each of the four gates at 3, 8, 12, 16 and 24 seconds, with 25, 50 and 100 students. In those 60 cases the AI plan was faster in 28, equal in 27 and slower in 5. The worst case was Gate E closing at 24 s with 100 students. The AI had sent extra students to Gate E, so more of them had to turn back. A larger comparison with random crowds is in `EVALUATION.md`.
 
 ## Make your own scenario
 

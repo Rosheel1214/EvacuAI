@@ -4,7 +4,7 @@
 
 This is a classroom simulation on a fictional campus. It is not advice for a real evacuation.
 
-## What we compared
+## What was compared
 
 | Method | What students do |
 | --- | --- |
@@ -12,7 +12,7 @@ This is a classroom simulation on a fictional campus. It is not advice for a rea
 | Nearest gate | Take the shortest route. If it stops being safe, walk to the nearest open gate. |
 | AI plan | A\* finds the routes, the CSP shares the gates, and the AI plans again after each emergency. |
 
-We made 20 random crowds for each group size (25, 50 and 100 students). Each crowd has its own mix of buildings and walking speeds. Every method was tested on the same crowds, in the same five scenarios, with the same walking rules. That makes 3 sizes x 20 crowds x 5 scenarios x 3 methods = **900 simulations**.
+There are 20 random crowds for each group size (25, 50 and 100 students). Each crowd has its own mix of buildings and walking speeds. Every method was tested on the same crowds, in the same five scenarios, with the same walking rules. That makes 3 sizes x 20 crowds x 5 scenarios x 3 methods = **900 simulations**.
 
 ## Results with 100 students
 
@@ -40,7 +40,7 @@ Average of 20 crowds.
 
 ![How often is the AI faster?](../results/evaluation/wins.svg)
 
-## What we learned
+## What the results show
 
 1. **Finding a new route matters most.** With shortest path only, 29 of 100 students on average never get out when the main gate closes. With either of the other methods, everyone does.
 2. **Sharing the gates helps when it is crowded.** The AI sends some students to a quieter gate, so queues are shorter.
