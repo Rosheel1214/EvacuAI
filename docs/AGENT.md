@@ -12,7 +12,7 @@ It is a **utility-based agent**. It does not only ask "can everyone get out?" It
 
 | Part | In EvacuAI |
 | --- | --- |
-| **Performance measure** | Time when the last student gets out. We also report the average wait. |
+| **Performance measure** | Time when the last student gets out. The average wait is reported too. |
 | **Environment** | Campus paths, 10 buildings, 4 gates, 25 to 100 students, queues, a gate that might open late, and emergencies |
 | **Actuators** | Give each student a gate and a route, and choose the usual plan or the backup plan |
 | **Sensors** | The campus map, open and closed gates, each student's building and walking speed, the guard's report, and news of closed gates, blocked paths and fires |
